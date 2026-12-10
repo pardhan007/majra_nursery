@@ -410,6 +410,15 @@ function Visit() {
                 ))}
               </div>
             </div>
+            <div className="info__item">
+              <Icon name="instagram" />
+              <div>
+                <h3>Instagram</h3>
+                <a href={business.instagram} target="_blank" rel="noreferrer">
+                  @majra_nursery445 <Icon name="arrow" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
         <div className="visit__map reveal">
@@ -532,6 +541,9 @@ function Footer() {
           {business.address.map((l) => (
             <p key={l}>{l}</p>
           ))}
+          <a className="footer__social" href={business.instagram} target="_blank" rel="noreferrer">
+            <Icon name="instagram" /> @majra_nursery445
+          </a>
         </div>
       </div>
       <div className="container footer__bottom">
@@ -559,6 +571,15 @@ function FloatingActions() {
       >
         <Icon name="up" />
       </button>
+      <a
+        className="fab__btn fab__btn--ig"
+        href={business.instagram}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Follow Majra Nursery on Instagram"
+      >
+        <Icon name="instagram" />
+      </a>
       <a className="fab__btn fab__btn--call" href={`tel:+91${business.phones[0]}`} aria-label="Call Majra Nursery">
         <Icon name="phone" />
       </a>

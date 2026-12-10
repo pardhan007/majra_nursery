@@ -996,6 +996,13 @@
   color: #fff;
 }
 
+.footer__social {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
 .footer__bottom {
   padding: 22px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -1048,6 +1055,10 @@
   opacity: 1;
   pointer-events: auto;
   transform: none;
+}
+
+.fab__btn--ig {
+  background: linear-gradient(45deg, #f09433, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888);
 }
 
 .fab__btn--call {

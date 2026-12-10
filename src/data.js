@@ -15,6 +15,7 @@ export const business = {
   ],
   mapQuery: 'Majra Nursery, Uncha Majra, Pataudi, Haryana 122503',
   mapsUrl: 'https://maps.app.goo.gl/t6jYvDhNheCuz3Gc9',
+  instagram: 'https://www.instagram.com/majra_nursery445',
 }
 
 // TODO: replace with the real figures once provided.

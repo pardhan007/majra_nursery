@@ -45,6 +45,13 @@ const paths = {
       <circle cx="7" cy="7" r="1.5" />
     </>
   ),
+  instagram: (
+    <>
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </>
+  ),
 }
 
 export function Icon({ name }) {
