@@ -13,7 +13,7 @@ export const business = {
     ['Monday – Sunday', '7:00 AM – 7:00 PM'],
     // ['Sunday', '9:00 AM – 6:00 PM'],
   ],
-  mapQuery: 'Uncha Majra, Pataudi, Haryana 122503',
+  mapQuery: 'Majra Nursery, Uncha Majra, Pataudi, Haryana 122503',
   mapsUrl: 'https://maps.app.goo.gl/t6jYvDhNheCuz3Gc9',
 }
 
