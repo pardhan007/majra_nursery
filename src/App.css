@@ -1057,6 +1057,10 @@
   transform: none;
 }
 
+.fab__btn--map {
+  background: #d94f3d;
+}
+
 .fab__btn--ig {
   background: linear-gradient(45deg, #f09433, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888);
 }
@@ -1162,12 +1166,16 @@
 }
 
 @media (max-width: 640px) {
+  :root {
+    --header-h: 64px;
+  }
+
   body {
     font-size: 16px;
   }
 
   .section {
-    padding: 84px 0;
+    padding: 72px 0;
   }
 
   .container {
@@ -1176,12 +1184,13 @@
 
   .stats__row {
     grid-template-columns: repeat(2, 1fr);
-    padding: 48px 0;
+    padding: 36px 0;
+    row-gap: 24px;
   }
 
   .stat,
   .stat:nth-child(4) {
-    padding: 4px 0 4px 20px;
+    padding: 4px 0 4px 16px;
     border-left: 1px solid var(--line);
   }
 
@@ -1195,16 +1204,85 @@
     grid-template-columns: 1fr;
   }
 
+  .hero {
+    min-height: 82svh;
+  }
+
   .hero__bg {
-    object-position: 72% center;
+    object-position: center center;
+    animation: none;
   }
 
   .hero__shade {
-    background: linear-gradient(180deg, rgba(14, 30, 20, 0.55) 0%, rgba(14, 30, 20, 0.82) 45%, rgba(14, 30, 20, 0.9) 100%);
+    background: linear-gradient(180deg, rgba(14, 30, 20, 0.45) 0%, rgba(14, 30, 20, 0.78) 50%, rgba(14, 30, 20, 0.92) 100%);
   }
 
   .hero__content {
-    padding-top: calc(var(--header-h) + 80px);
+    padding: calc(var(--header-h) + 28px) 0 56px;
+  }
+
+  .hero .eyebrow {
+    margin-bottom: 12px;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.35rem, 9.5vw, 3rem);
+    line-height: 1.08;
+  }
+
+  .hero__hindi {
+    font-size: 1.05rem;
+    margin-top: 12px;
+  }
+
+  .hero__lead {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-top: 12px;
+    max-width: 34ch;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .hero__actions .btn {
+    width: min(100%, 240px);
+    padding: 13px 20px;
+    font-size: 0.92rem;
+  }
+
+  .hero__scroll {
+    display: none;
+  }
+
+  .fab {
+    right: 14px;
+    bottom: 14px;
+    gap: 8px;
+  }
+
+  .fab__btn {
+    width: 44px;
+    height: 44px;
+    font-size: 1.15rem;
+  }
+
+  .fab__btn--top {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  .fab__btn--wa {
+    width: 50px;
+    height: 50px;
+    font-size: 1.4rem;
   }
 
   .about__media {

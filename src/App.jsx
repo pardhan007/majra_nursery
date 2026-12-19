@@ -102,16 +102,9 @@ function Hero() {
         <p className="hero__hindi" lang="hi">
           {business.hindiTagline}
         </p>
-        <p className="hero__lead">
-          Palms, roses, fruit plants, bonsai and pots, grown with care in our own
-          greenhouses and ready for your home, farmhouse or landscape project.
-        </p>
         <div className="hero__actions">
           <a className="btn btn--light" href="#plants">
             Explore plants <Icon name="arrow" />
-          </a>
-          <a className="btn btn--ghost" href={mapsUrl} target="_blank" rel="noreferrer">
-            <Icon name="pin" /> Get directions
           </a>
         </div>
       </div>
@@ -571,6 +564,15 @@ function FloatingActions() {
       >
         <Icon name="up" />
       </button>
+      <a
+        className="fab__btn fab__btn--map"
+        href={mapsUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Open Majra Nursery location in Google Maps"
+      >
+        <Icon name="pin" />
+      </a>
       <a
         className="fab__btn fab__btn--ig"
         href={business.instagram}
