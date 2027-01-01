@@ -512,18 +512,22 @@ function Footer() {
           </div>
         </div>
       </footer>
-      <nav className="mobile" aria-label="Quick contact">
-        <a href={call}>
-          <Icon name="phone" />
-          Call
-        </a>
-        <a href={whatsapp()}>
-          <Icon name="whatsapp" />
-          WhatsApp
+      <nav className="quick-contact" aria-label="Quick contact">
+        <a href={b.instagram} target="_blank" rel="noopener noreferrer">
+          <Icon name="instagram" />
+          <span>Instagram</span>
         </a>
         <a href={directions}>
           <Icon name="pin" />
-          Directions
+          <span>Directions</span>
+        </a>
+        <a href={call}>
+          <Icon name="phone" />
+          <span>Call</span>
+        </a>
+        <a href={whatsapp()}>
+          <Icon name="whatsapp" />
+          <span>WhatsApp</span>
         </a>
       </nav>
     </>

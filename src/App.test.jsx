@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, within } from '@testing-library/react'
 import App from './App'
 import { business, whatsapp } from './data'
 import { enhance } from './enhance'
@@ -10,6 +10,17 @@ describe('Majra Nursery', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Majra Nursery')
     expect(screen.getByText('Call now')).toHaveAttribute('href', 'tel:+919813220445')
     expect(screen.getByText('Explore plants')).toHaveAttribute('href', '#plants')
+  })
+  it.each(['/', '/plants', '/contact'])('provides all four quick links on %s without JavaScript', (path) => {
+    render(<App path={path} />)
+    const shortcuts = within(screen.getByRole('navigation', { name: 'Quick contact' }))
+    const link = (name) => shortcuts.getByRole('link', { name })
+    expect(link('Instagram')).toHaveAttribute('href', business.instagram)
+    expect(link('Call')).toHaveAttribute('href', 'tel:' + business.phone)
+    expect(link('WhatsApp')).toHaveAttribute('href', whatsapp())
+    expect(new URL(link('Directions').href).searchParams.get('destination')).toBe(
+      `${business.latitude},${business.longitude}`,
+    )
   })
   it('renders the final nursery totals immediately after the hero without JavaScript', () => {
     render(<App />)
