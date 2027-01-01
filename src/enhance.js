@@ -1,6 +1,37 @@
+// Only animate a visual overlay. The final value stays in the accessibility tree.
+function countUp(section) {
+  if (!section || !window.IntersectionObserver || !window.matchMedia) return
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+  if (reduced.matches) return
+
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return
+    observer.disconnect()
+    const numbers = section.querySelectorAll('[data-count]')
+    const format = new Intl.NumberFormat('en-IN')
+    const start = performance.now()
+    function tick(now) {
+      const progress = Math.min(1, (now - start) / 1000)
+      if (progress >= 1 || reduced.matches) {
+        for (const number of numbers) number.textContent = ''
+        return
+      }
+      const fraction = 1 - (1 - progress) ** 3
+      for (const number of numbers) {
+        const text = format.format(Math.floor(Number(number.dataset.count) * fraction)) + '+'
+        if (number.textContent !== text) number.textContent = text
+      }
+      requestAnimationFrame(tick)
+    }
+    requestAnimationFrame(tick)
+  }, { threshold: 0.25 })
+  observer.observe(section)
+}
+
 // Native links and disclosures still work before this module loads.
 export function enhance(doc, business, whatsapp) {
   const get = (id) => doc.getElementById(id)
+  countUp(get('stats'))
   const menu = get('menu')
   function toggle(open) {
     menu.setAttribute('aria-expanded', String(open))

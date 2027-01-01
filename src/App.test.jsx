@@ -11,6 +11,15 @@ describe('Majra Nursery', () => {
     expect(screen.getByText('Call now')).toHaveAttribute('href', 'tel:+919813220445')
     expect(screen.getByText('Explore plants')).toHaveAttribute('href', '#plants')
   })
+  it('renders the final nursery totals immediately after the hero without JavaScript', () => {
+    render(<App />)
+    const stats = screen.getByRole('region', { name: 'Majra Nursery in numbers' })
+    expect(stats.previousElementSibling).toHaveClass('hero')
+    expect(stats.nextElementSibling.id).toBe('plants')
+    expect([...stats.querySelectorAll('dd')].map((item) => item.textContent)).toEqual([
+      '15+', '500+', '10+', '25,000+', '1,00,000+',
+    ])
+  })
   it('exposes all categories with specific enquiry links', () => {
     render(<App path="/plants" />)
     expect(screen.getAllByRole('article')).toHaveLength(8)

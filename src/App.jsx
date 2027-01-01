@@ -1,4 +1,4 @@
-import { business as b, categories, gallery, address, directions, whatsapp, pages } from './data'
+import { business as b, categories, gallery, address, directions, whatsapp, pages, stats } from './data'
 import { Icon } from './Icon'
 
 const links = [
@@ -318,11 +318,28 @@ function Enquiry() {
     </section>
   )
 }
+function Statistics() {
+  return (
+    <section id="stats" aria-label="Majra Nursery in numbers">
+      <dl className="wrap">
+        {stats.map(({ value, label }) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>
+              {value.toLocaleString('en-IN')}+
+              <span aria-hidden="true" data-count={value} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
 function Home() {
   return (
     <>
       <Hero />
-      <div id="stats" />
+      <Statistics />
       <section id="plants" className="wrap block">
         <div className="row">
           <h2>Our plants</h2>

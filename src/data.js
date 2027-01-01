@@ -19,6 +19,15 @@ export const directions = `https://www.google.com/maps/dir/?api=1&destination=${
 export const whatsapp = (text = 'Hello Majra Nursery, I found your website and have a plant enquiry.') =>
   'https://wa.me/' + business.phone.slice(1) + '?text=' + encodeURIComponent(text)
 
+// Owner-confirmed figures. Keep inventory and customer totals current.
+export const stats = [
+  { value: 15, label: 'Years of growing' },
+  { value: 500, label: 'Plant varieties' },
+  { value: 10, label: 'Acres of nursery' },
+  { value: 25000, label: 'Happy gardens' },
+  { value: 100000, label: 'Plants in stock' },
+]
+
 export const pages = {
   '/': {
     label: 'Home',
