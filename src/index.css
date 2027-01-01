@@ -1,87 +1,207 @@
-:root {
-  --forest: #1d3b2a;
-  --forest-2: #2a5139;
-  --leaf: #4f8a3a;
-  --leaf-2: #6ea94f;
-  --sage: #e7eedf;
-  --cream: #f7f3ea;
-  --paper: #fffdf8;
-  --clay: #c2673d;
-  --ink: #1b2a21;
-  --muted: #5d6b61;
-  --line: rgba(29, 59, 42, 0.14);
-  --radius: 18px;
-  --shadow: 0 18px 40px -18px rgba(29, 59, 42, 0.35);
-  --serif: 'Fraunces', Georgia, serif;
-  --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --hindi: 'Tiro Devanagari Hindi', 'Noto Sans Devanagari', serif;
-  --header-h: 76px;
+@font-face {
+  font-family: Fraunces;
+  src: url(/fonts/fraunces.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
 }
-
-*,
-*::before,
-*::after {
+@font-face {
+  font-family: Manrope;
+  src: url(/fonts/manrope.woff2) format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --paper: #faf7ef;
+  --green: #10391e;
+  --sage: #e4ebd8;
+  --line: #bfc8b6;
+  --gutter: max(4.2vw, (100vw - 1520px)/2);
+  --space: clamp(26px, 3vw, 52px);
+  --serif: Fraunces, Georgia, serif;
+  --header: clamp(64px, 5.7vw, 86px);
+}
+* {
   box-sizing: border-box;
 }
-
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: var(--header-h);
+  scroll-padding-top: calc(var(--header) + 12px);
 }
-
 body {
   margin: 0;
-  font-family: var(--sans);
-  font-size: 17px;
-  line-height: 1.65;
-  color: var(--ink);
-  background: var(--cream);
-  -webkit-font-smoothing: antialiased;
+  font:
+    500 clamp(16px, 1.18vw, 19px)/1.55 Manrope,
+    Arial,
+    sans-serif;
+  color: #202d23;
+  background: var(--paper);
 }
-
-img {
-  display: block;
-  max-width: 100%;
+[hidden] {
+  display: none !important;
 }
-
-a {
-  color: inherit;
-}
-
 h1,
 h2,
-h3 {
-  font-family: var(--serif);
-  font-weight: 500;
-  line-height: 1.12;
+h3,
+p,
+figure {
   margin: 0;
-  letter-spacing: -0.01em;
 }
-
+h1,
+h2,
+h3,
+.brand {
+  font: 540 1em/1.13 var(--serif);
+  letter-spacing: -0.035em;
+  color: var(--green);
+}
+h1 {
+  font-size: clamp(38px, 5vw, 78px);
+}
+h2 {
+  font-size: clamp(30px, 3.15vw, 52px);
+}
+h3,
+.catalogue h2,
+.visit h2,
+.formbox h2 {
+  font-size: clamp(21px, 1.9vw, 32px);
+}
 p {
-  margin: 0;
+  max-width: 63ch;
 }
-
+p + p,
+h2 + p,
+h3 + p,
+h1 + p {
+  margin-top: 12px;
+}
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  height: auto;
+  border-radius: 10px;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
 button,
-input,
 select,
-textarea {
+textarea,
+input {
   font: inherit;
+  color: inherit;
 }
-
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
 :focus-visible {
-  outline: 3px solid var(--leaf-2);
+  outline: 3px solid #b75826;
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+.icon {
+  width: 1.23em;
+  height: 1.23em;
+  vertical-align: -0.23em;
+  flex: none;
+}
+.wrap {
+  margin-inline: var(--gutter);
+}
+.block {
+  padding-block: var(--space);
+}
+.sage {
+  background: var(--sage);
+}
+.btn,
+.textlink,
+.brand,
+.actions,
+.row,
+.bar,
+.location,
+summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.btn,
+.textlink,
+.brand {
+  display: inline-flex;
+  text-decoration: none;
+  font-weight: 750;
+}
+.btn,
+.textlink {
+  font-size: clamp(15px, 1.12vw, 18px);
+  justify-content: center;
+  min-height: 44px;
+}
+.btn {
+  padding: 0.75em 1.55em;
+  border-radius: 40px;
+  color: white;
+  background: var(--green);
+  line-height: 1.3;
+  border: 1.5px solid transparent;
+  transition: background 0.18s;
+}
+.btn.light {
+  background: var(--paper);
+  color: var(--green);
+}
+.btn.outline {
+  background: transparent;
+  border-color: currentColor;
+  color: inherit;
+}
+.textlink {
+  text-decoration: underline;
+  color: var(--green);
+}
+.actions {
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+.row {
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4vw;
+}
+small,
+.note {
+  font-size: 14px;
+}
+@media (hover: hover) {
+  .btn:hover {
+    background: #326138;
+    color: white;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  .textlink:hover,
+  nav a:hover,
+  .grid a:hover h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
 }

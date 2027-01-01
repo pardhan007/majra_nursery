@@ -1,117 +1,110 @@
-// All site content lives here so it can be updated without touching layout code.
-
+export const origin = 'https://majra-nursery.vercel.app'
 export const business = {
   name: 'Majra Nursery',
   hindiName: 'माजरा नर्सरी',
-  tagline: 'Your garden dream comes true here.',
   hindiTagline: 'आपके गार्डन का सपना यहाँ पूरा होता है।',
-  address: ['Majra Nursery, Uncha Majra, Pataudi', 'Gurugram, Haryana 122503'],
-  phones: ['9813220445'],
-  whatsapp: '919813220445',
-  // TODO: confirm opening hours with the nursery.
-  hours: [
-    ['Monday – Sunday', '7:00 AM – 7:00 PM'],
-    // ['Sunday', '9:00 AM – 6:00 PM'],
-  ],
-  mapQuery: 'Majra Nursery, Uncha Majra, Pataudi, Haryana 122503',
-  mapsUrl: 'https://maps.app.goo.gl/t6jYvDhNheCuz3Gc9',
+  street: 'Bilaspur - Pataudi Rd, Uncha Majra',
+  city: 'Pataudi',
+  region: 'Haryana',
+  postalCode: '122503',
+  phone: '+919813220445',
+  mapsUrl: 'https://maps.app.goo.gl/s8KcVCugQ7kF14vJ9',
   instagram: 'https://www.instagram.com/majra_nursery445',
+  latitude: 28.3106383,
+  longitude: 76.8152507,
+  hours: '7 AM – 7 PM daily',
 }
+export const address = `${business.street}, ${business.city}, Gurugram, ${business.region} ${business.postalCode}`
+export const directions = `https://www.google.com/maps/dir/?api=1&destination=${business.latitude},${business.longitude}`
+export const whatsapp = (text = 'Hello Majra Nursery, I found your website and have a plant enquiry.') =>
+  'https://wa.me/' + business.phone.slice(1) + '?text=' + encodeURIComponent(text)
 
-// TODO: replace with the real figures once provided.
-export const stats = [
-  { value: 15, suffix: '+', label: 'years of growing' },
-  { value: 500, suffix: '+', label: 'plant varieties' },
-  { value: 10, suffix: '+', label: 'acres of nursery' },
-  { value: 25, suffix: 'K+', label: 'happy gardens' },
-  { value: 1, suffix: 'L+', label: 'plants in stock' },
-]
-
-const p = (n) => `/photos/p${String(n).padStart(2, '0')}.jpg`
-
+export const pages = {
+  '/': {
+    label: 'Home',
+    title: 'Majra Nursery | Plant Nursery in Uncha Majra, Pataudi',
+    description:
+      'Explore palms, roses, fruit trees and planters at Majra Nursery in Uncha Majra, Haryana. Check availability, call the nursery or get directions from Pataudi.',
+  },
+  '/plants': {
+    label: 'Our plants',
+    title: 'Plants & Planters in Pataudi | Majra Nursery',
+    description:
+      'Compare palms, indoor plants, flowering shrubs, fruit trees and pots. See what to ask before choosing plants and check availability with Majra Nursery.',
+  },
+  '/contact': {
+    label: 'Visit us',
+    title: 'Contact & Directions | Majra Nursery, Uncha Majra',
+    description:
+      'Find Majra Nursery on Bilaspur - Pataudi Road in Uncha Majra, Haryana 122503. Check opening hours, call, ask about wholesale orders or plan your route.',
+  },
+}
 export const categories = [
-  {
-    title: 'Palms',
-    text: 'Areca, Foxtail, Bottle, Fan and Royal palms, from table size to landscape height.',
-    img: p(12),
-  },
-  {
-    title: 'Flowering plants',
-    text: 'Roses in every colour, bougainvillea, hibiscus and seasonal blooms.',
-    img: p(5),
-  },
-  {
-    title: 'Fruit plants',
-    text: 'Grafted mango, citrus, guava and pomegranate that fruit early.',
-    img: p(9),
-  },
-  {
-    title: 'Indoor & foliage',
-    text: 'Shade-loving plants for homes, offices and balconies.',
-    img: p(10),
-  },
-  {
-    title: 'Ornamental trees',
-    text: 'Avenue trees, bamboo and screening plants for farms and societies.',
-    img: p(6),
-  },
-  {
-    title: 'Bonsai & topiary',
-    text: 'Shaped and braided specimens that become the centrepiece of a garden.',
-    img: p(14),
-  },
-  {
-    title: 'Pots & planters',
-    text: 'Ceramic, fibre and terracotta pots in every size and colour.',
-    img: p(1),
-  },
-  {
-    title: 'Saplings & seedlings',
-    text: 'Healthy greenhouse-raised stock for bulk and landscape orders.',
-    img: p(3),
-  },
-]
-
-export const features = [
-  {
-    icon: 'leaf',
-    title: 'Grown by us',
-    text: 'Most plants are raised in our own greenhouses, so they are used to the local climate.',
-  },
-  {
-    icon: 'truck',
-    title: 'Bulk & delivery',
-    text: 'Supply for farmhouses, societies, schools and landscape projects across Gurugram and nearby.',
-  },
-  {
-    icon: 'chat',
-    title: 'Honest advice',
-    text: 'Tell us about your space and we will suggest plants that will actually thrive there.',
-  },
-  {
-    icon: 'tag',
-    title: 'Nursery prices',
-    text: 'Buy straight from the grower, without the showroom markup.',
-  },
-]
+  [
+    'palms',
+    'Palms',
+    8,
+    'Ask about areca, foxtail, bottle and fan palms. For a balcony, measure the space above the pot as well as the width available for the fronds.',
+  ],
+  [
+    'flowers',
+    'Flowering plants',
+    5,
+    'Looking for roses, bougainvillea or hibiscus? Tell us how much direct sun the spot gets and when you would like to see flowers. Seasonal choices vary.',
+  ],
+  [
+    'fruit',
+    'Fruit trees',
+    9,
+    'Ask about mango, citrus, guava and pomegranate. Mention whether you plan to grow in the ground or in a container, and ask about mature size and grafting.',
+  ],
+  [
+    'foliage',
+    'Foliage plants',
+    2,
+    'For an indoor plant, share a photo of your room in daylight. Include the nearest window and tell us how far from it the plant will sit.',
+  ],
+  [
+    'trees',
+    'Ornamental trees',
+    6,
+    'For avenue trees or a bamboo screen, measure the length of the boundary, look for overhead wires and note the width of the planting strip.',
+  ],
+  [
+    'topiary',
+    'Bonsai & topiary',
+    14,
+    'Compare braided stems and clipped shapes for patios and entrances. Ask how often your chosen plant needs trimming and where to keep it.',
+  ],
+  [
+    'pots',
+    'Pots & planters',
+    1,
+    'Bring the diameter and depth of your current pot. Ask about terracotta, ceramic and fibre options, drainage holes and matching saucers.',
+  ],
+  [
+    'seedlings',
+    'Saplings & seedlings',
+    3,
+    'For a school garden, farmhouse or housing society, send the quantity, preferred plant height and planting date so we can check matching batches.',
+  ],
+].map(([id, title, image, text]) => ({ id, title, image, text }))
 
 export const gallery = [
-  { src: p(15), alt: 'Majra Nursery entrance gate' },
-  { src: p(5), alt: 'Rows of red, pink and yellow rose plants' },
-  { src: p(2), alt: 'Red lipstick palm in a planter' },
-  { src: p(12), alt: 'Labelled palms: Areca, Foxtail, Bottle and Fan palm' },
-  { src: p(16), alt: 'Bougainvillea and flowering plants' },
-  { src: p(8), alt: 'Royal palms against the sky' },
-  { src: p(10), alt: 'Greenhouse walkway lined with palms and crotons' },
-  { src: p(4), alt: 'Tall bamboo plants in grow bags' },
-  { src: p(9), alt: 'Mango and citrus fruit plants' },
-  { src: p(13), alt: 'Majra Nursery pots and flowers shop' },
-  { src: p(14), alt: 'Braided ficus topiary in a terracotta pot' },
-  { src: p(3), alt: 'Greenhouse benches of seedlings' },
-  { src: p(7), alt: 'Our team among areca palms' },
-  { src: p(6), alt: 'Ornamental trees in grow bags' },
-  { src: p(1), alt: 'Shelves of colourful pots and planters' },
-  { src: p(11), alt: 'Majra Nursery signboard with phone numbers' },
+  'Shelves of colourful pots and planters',
+  'Palm in a rectangular planter',
+  'Greenhouse benches with rows of seedlings',
+  'Tall plants in grow bags',
+  'Red, pink and yellow roses in pots',
+  'Rows of ornamental trees',
+  'Palms beside a gardener',
+  'Palm crowns against a blue sky',
+  'Mango and citrus plants along a path',
+  'Sunlit greenhouse path lined with palms',
+  'Hindi nursery sign',
+  'Labelled palms in pots',
+  'Pots and flowering plants outside a garden shop',
+  'Braided topiary in a terracotta pot',
+  'Illustrated Majra Nursery entrance',
+  'Bougainvillea and mixed foliage',
 ]
-
-export const photos = { hero: p(15), shop: p(13), team: p(7), sign: p(11), path: p(10) }

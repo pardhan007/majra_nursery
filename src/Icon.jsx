@@ -1,4 +1,7 @@
 const paths = {
+  diagonal: <path d="M5 19 19 5M6 5h13v13" />,
+  down: <path d="m6 9 6 6 6-6" />,
+  menu: <path d="M2 6h20M2 12h20M2 18h20" />,
   sprout: (
     <>
       <path d="M12 21v-9" />

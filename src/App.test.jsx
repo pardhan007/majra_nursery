@@ -1,32 +1,46 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import App from './App'
-import { business, stats } from './data'
+import { business, whatsapp } from './data'
+import { enhance } from './enhance'
 
-describe('Majra Nursery home page', () => {
-  it('renders the hero heading', () => {
+describe('Majra Nursery', () => {
+  it('delivers the brand and primary contact without enhancement', () => {
     render(<App />)
-    expect(screen.getByRole('heading', { level: 1, name: /your garden dream/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Majra Nursery')
+    expect(screen.getByText('Call now')).toHaveAttribute('href', 'tel:+919813220445')
+    expect(screen.getByText('Explore plants')).toHaveAttribute('href', '#plants')
   })
-
-  it('shows a label for every stat', () => {
-    render(<App />)
-    stats.forEach((s) => expect(screen.getByText(s.label)).toBeInTheDocument())
+  it('exposes all categories with specific enquiry links', () => {
+    render(<App path="/plants" />)
+    expect(screen.getAllByRole('article')).toHaveLength(8)
+    expect(decodeURIComponent(screen.getByText('Ask about fruit trees').href)).toContain(
+      '919813220445?text=Hello Majra Nursery',
+    )
   })
-
-  it('lists every phone number as a call link', () => {
+  it('supports keyboard gallery navigation and closing', () => {
     render(<App />)
-    business.phones.forEach((ph) => {
-      const links = document.querySelectorAll(`a[href="tel:+91${ph}"]`)
-      expect(links.length).toBeGreaterThan(0)
-    })
+    const dialog = document.querySelector('dialog')
+    dialog.showModal = () => dialog.setAttribute('open', '')
+    dialog.close = () => dialog.removeAttribute('open')
+    enhance(document, business, whatsapp)
+    fireEvent.click(screen.getByAltText('Illustrated Majra Nursery entrance'))
+    expect(screen.getByRole('dialog')).toHaveTextContent('6 / 15')
+    fireEvent.keyDown(dialog, { key: 'ArrowRight' })
+    expect(dialog).toHaveTextContent('7 / 15')
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
   })
-
-  it('opens and closes the gallery lightbox', () => {
-    render(<App />)
-    fireEvent.click(screen.getByRole('button', { name: /open photo: majra nursery entrance gate/i }))
-    expect(screen.getByRole('dialog')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /^close$/i }))
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  it('prepares a WhatsApp draft without sending it', () => {
+    render(<App path="/contact" />)
+    enhance(document, business, whatsapp)
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null)
+    fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'QA' } })
+    fireEvent.change(screen.getByLabelText('Phone number'), { target: { value: '9813220445' } })
+    fireEvent.click(screen.getByText('Continue to WhatsApp'))
+    expect(decodeURIComponent(open.mock.calls[0][0])).toContain(
+      "919813220445?text=Hello Majra Nursery, I'm QA.",
+    )
+    open.mockRestore()
   })
 })

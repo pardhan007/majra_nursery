@@ -1,620 +1,536 @@
-import { useEffect, useRef, useState } from 'react'
-import { business, categories, features, gallery, photos, stats } from './data'
+import { business as b, categories, gallery, address, directions, whatsapp, pages } from './data'
 import { Icon } from './Icon'
-import './App.css'
 
-const NAV = [
-  ['about', 'About'],
-  ['plants', 'Plants'],
-  ['gallery', 'Gallery'],
-  ['visit', 'Visit'],
-  ['contact', 'Contact'],
+const links = [
+  ['/', 'Home'],
+  ['/plants', 'Our plants'],
+  ['/#about', 'About'],
+  ['/#gallery', 'Gallery'],
+  ['/contact', 'Visit us'],
 ]
-
-const YEAR = new Date().getFullYear()
-const formatPhone = (n) => `${n.slice(0, 5)} ${n.slice(5)}`
-const waLink = (text) =>
-  `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(text)}`
-const mapsUrl = business.mapsUrl
-
-/* Adds `is-visible` once an element scrolls into view. */
-function useReveal() {
-  useEffect(() => {
-    const els = document.querySelectorAll('.reveal')
-    if (!('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('is-visible'))
-      return
-    }
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-visible')
-            io.unobserve(e.target)
-          }
-        }),
-      { threshold: 0.15 },
-    )
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
-  }, [])
-}
-
-function Header() {
-  const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
+const phone = b.phone.replace(/(\+91)(\d{5})(\d{5})/, '$1 $2 $3')
+const call = 'tel:' + b.phone
+const fullWidth = (n) => ([2, 4, 8, 14].includes(n) ? 1024 : [7, 11, 13, 15].includes(n) ? 1536 : 1600)
+const source = (n) => '/images/' + n + '-' + fullWidth(n) + '.webp'
+function Picture({ n, sizes = '(max-width: 680px) 48vw, 24vw', hero = false }) {
+  const w = fullWidth(n)
   return (
-    <header className={`header ${scrolled || open ? 'header--solid' : ''}`}>
-      <div className="container header__inner">
-        <a href="#top" className="brand" onClick={() => setOpen(false)}>
-          <span className="brand__mark">
-            <Icon name="sprout" />
-          </span>
-          <span className="brand__text">
-            Majra <em>Nursery</em>
-          </span>
-        </a>
-        <nav className={`nav ${open ? 'nav--open' : ''}`} aria-label="Main">
-          {NAV.map(([id, label]) => (
-            <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
-              {label}
-            </a>
-          ))}
-          <a className="btn btn--leaf nav__cta" href={`tel:+91${business.phones[0]}`}>
-            <Icon name="phone" /> Call now
-          </a>
-        </nav>
-        <button
-          type="button"
-          className="menu-btn"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          onClick={() => setOpen((o) => !o)}
-        >
-          <span />
-          <span />
-        </button>
-      </div>
-    </header>
+    <img
+      src={source(n)}
+      srcSet={[400, 800, w].map((width) => `/images/${n}-${width}.webp ${width}w`).join(', ')}
+      sizes={sizes}
+      width={w}
+      height={w === 1024 ? 1536 : w === 1536 ? 1024 : n === 6 ? 901 : 900}
+      alt={gallery[n - 1]}
+      loading={hero ? 'eager' : 'lazy'}
+      fetchPriority={hero ? 'high' : 'low'}
+    />
   )
 }
-
-function Hero() {
+function Brand() {
   return (
-    <section className="hero" id="top">
-      <img className="hero__bg" src={photos.hero} alt="" fetchPriority="high" />
-      <div className="hero__shade" />
-      <div className="container hero__content">
-        <p className="eyebrow eyebrow--light">Uncha Majra · Pataudi · Haryana</p>
-        <h1>
-          Your garden dream
-          <br />
-          <span>comes true here.</span>
-        </h1>
-        <p className="hero__hindi" lang="hi">
-          {business.hindiTagline}
-        </p>
-        <div className="hero__actions">
-          <a className="btn btn--light" href="#plants">
-            Explore plants <Icon name="arrow" />
+    <a className="brand" href="/">
+      <Icon name="sprout" />
+      {b.name}
+    </a>
+  )
+}
+function Header({ path }) {
+  return (
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <header>
+        <div className="wrap bar">
+          <Brand />
+          <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu" hidden>
+            <Icon name="menu" />
+            <Icon name="close" />
+          </button>
+          <nav id="nav" aria-label="Main">
+            {links.map(([url, text]) => (
+              <a key={url} href={url} aria-current={path === url ? 'page' : undefined}>
+                {text}
+              </a>
+            ))}
+          </nav>
+          <a className="btn call" href={call}>
+            <Icon name="phone" />
+            Call now
           </a>
         </div>
+      </header>
+    </>
+  )
+}
+function Directions() {
+  return (
+    <a className="btn outline" href={directions}>
+      <Icon name="pin" />
+      Get directions
+    </a>
+  )
+}
+function Hero() {
+  return (
+    <section className="hero">
+      <picture>
+        <source
+          type="image/avif"
+          sizes="100vw"
+          srcSet="/images/10-800.avif 800w, /images/10-1600.avif 1600w"
+        />
+        <Picture n={10} sizes="100vw" hero />
+      </picture>
+      <div className="wrap">
+        <h1>Majra Nursery</h1>
+        <p className="location">
+          <Icon name="pin" />
+          Uncha Majra, Pataudi, Haryana
+        </p>
+        <p className="intro">
+          Palms, flowering plants and fruit trees for your home, balcony or garden.
+        </p>
+        <div className="actions">
+          <a className="btn light" href="#plants">
+            Explore plants <Icon name="arrow" />
+          </a>
+          <Directions />
+        </div>
       </div>
-      <a href="#stats" className="hero__scroll" aria-label="Scroll down">
-        <span />
-      </a>
     </section>
   )
 }
-
-function CountUp({ value, suffix }) {
-  const ref = useRef(null)
-  const [n, setN] = useState(() => ('IntersectionObserver' in window ? 0 : value))
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el || !('IntersectionObserver' in window)) return
-    let raf
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        io.disconnect()
-        const start = performance.now()
-        const dur = 1800
-        const tick = (t) => {
-          const k = Math.min((t - start) / dur, 1)
-          setN(Math.round(value * (1 - Math.pow(1 - k, 3))))
-          if (k < 1) raf = requestAnimationFrame(tick)
-        }
-        raf = requestAnimationFrame(tick)
-      },
-      { threshold: 0.5 },
-    )
-    io.observe(el)
-    return () => {
-      io.disconnect()
-      cancelAnimationFrame(raf)
-    }
-  }, [value])
-
+function Chat({ children = 'Chat with us on WhatsApp', text }) {
   return (
-    <span ref={ref} className="stat__value">
-      {n.toLocaleString('en-IN')}
-      {suffix}
-    </span>
+    <a className="textlink" href={whatsapp(text)}>
+      <Icon name="whatsapp" />
+      {children}
+    </a>
   )
 }
-
-function Stats() {
+function PlantGrid({ detail = false }) {
   return (
-    <section className="stats" id="stats" aria-label="Majra Nursery in numbers">
-      <div className="container stats__row">
-        {stats.map((s) => (
-          <div className="stat" key={s.label}>
-            <CountUp value={s.value} suffix={s.suffix} />
-            <span className="stat__label">{s.label}</span>
-          </div>
+    <div className="grid">
+      {categories.slice(0, detail ? 8 : 4).map(({ id, title, image, text }) => (
+        <article key={id} id={detail ? id : undefined}>
+          {detail ? (
+            <>
+              <Picture n={image} sizes="(max-width:680px) 95vw, 25vw" />
+              <h2>{title}</h2>
+              <p>{text}</p>
+              <Chat
+                text={`Hello Majra Nursery, I found your website. Could you share current sizes, prices and availability for ${title.toLowerCase()}?`}
+              >
+                Ask about {title.toLowerCase()}
+              </Chat>
+            </>
+          ) : (
+            <a href={'/plants#' + id}>
+              <Picture n={image} />
+              <h3>
+                {title} <Icon name="diagonal" />
+              </h3>
+            </a>
+          )}
+        </article>
+      ))}
+    </div>
+  )
+}
+function About() {
+  return (
+    <section id="about" className="sage">
+      <div className="wrap pair">
+        <Picture n={3} sizes="(max-width:680px) 96vw, 48vw" />
+        <div>
+          <h2>About Majra Nursery</h2>
+          <p>
+            We’re a wholesale and retail plant nursery on Bilaspur–Pataudi Road in Uncha Majra, Pataudi.
+            Bring a photo of your balcony or a plan of your farmhouse garden. We’ll help you choose
+            plants for the space, soil and sunlight you have.
+          </p>
+          <a className="btn" href="/contact">
+            Plan your visit <Icon name="arrow" />
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}
+function Gallery() {
+  // Omit the illustrative sign with outdated phone numbers.
+  const order = [12, 16, 9, 5, 14, 15, 2, 8, 10, 4, 13, 3, 7, 6, 1]
+  const items = order.map((n) => (
+    <a href={source(n)} key={n} data-photo={n}>
+      <Picture n={n} sizes="(max-width:680px) 45vw, 19vw" />
+    </a>
+  ))
+  return (
+    <section className="wrap block" id="gallery">
+      <div className="row">
+        <h2>Gallery</h2>
+        <button className="textlink" id="expand" aria-expanded="false" aria-controls="more" hidden>
+          <span>View full gallery</span>
+          <Icon name="diagonal" />
+        </button>
+      </div>
+      <div className="strip">{items.slice(0, 5)}</div>
+      <div className="strip" id="more">
+        {items.slice(5)}
+      </div>
+      <p className="note">
+        This site includes AI illustrations. Ask for current plant photos on{' '}
+        <a href={whatsapp()}>WhatsApp</a>.
+      </p>
+      <dialog aria-label="Gallery viewer">
+        <button aria-label="Close" id="close">
+          <Icon name="close" />
+        </button>
+        <figure>
+          <div id="image" />
+          <figcaption aria-live="polite" />
+        </figure>
+        <button aria-label="Previous image" id="prev">
+          <Icon name="arrow" />
+        </button>
+        <button aria-label="Next image" id="next">
+          <Icon name="arrow" />
+        </button>
+      </dialog>
+    </section>
+  )
+}
+const questions = [
+  [
+    'What should I bring to choose a plant?',
+    <>
+      Bring a photo of the spot, the number of hours of direct sunlight and the width of your pot or
+      planting bed. <a href="/plants">Browse plants and planters</a> before you visit.
+    </>,
+  ],
+  [
+    'How often should I water my pots?',
+    <>
+      Check the compost below the surface. If it’s still damp, wait and check again. Pots can dry out
+      quickly in hot weather. <a href="/plants#care">Read the care notes</a> for drainage and watering
+      tips.
+    </>,
+  ],
+  [
+    'Can I check stock before travelling?',
+    <>
+      Yes. Send the plant name, size and quantity on <a href={whatsapp()}>WhatsApp</a> and ask for a
+      current photo and price.
+    </>,
+  ],
+  [
+    'Do you handle bulk orders and delivery?',
+    <>
+      For schools, housing societies and landscape projects, <a href="#contact">send your list</a> with
+      the delivery area and preferred date. Confirm quantities, transport and charges before placing an
+      order.
+    </>,
+  ],
+]
+function FAQ() {
+  return (
+    <section className="wrap pair block faq">
+      <h2>Frequently asked questions</h2>
+      <div>
+        {questions.map(([q, a]) => (
+          <details key={q}>
+            <summary>
+              {q}
+              <Icon name="down" />
+            </summary>
+            <p>{a}</p>
+          </details>
         ))}
       </div>
     </section>
   )
 }
-
-function About() {
+function Enquiry() {
   return (
-    <section className="section about" id="about">
-      <div className="container about__grid">
-        <div className="about__media reveal">
-          <img src={photos.shop} alt="Majra Nursery shop with pots and flowering plants" loading="lazy" />
-          <img
-            className="about__inset"
-            src={photos.team}
-            alt="Our team among areca palms"
-            loading="lazy"
-          />
-          <div className="about__badge">
-            <strong>All types</strong>
-            <span>of pots &amp; flowers</span>
-          </div>
-        </div>
-        <div className="about__copy reveal">
-          <p className="eyebrow">About us</p>
-          <h2>A family nursery rooted in Pataudi.</h2>
+    <section id="contact" className="pair enquiry">
+      <div className="panel">
+        <Picture n={16} sizes="(max-width:680px) 100vw, 50vw" />
+        <div id="visit">
+          <h2>Get in touch</h2>
+          <p>{address}</p>
           <p>
-            Majra Nursery started with a few rows of saplings in Uncha Majra. Today our
-            greenhouses and open fields hold palms, flowering shrubs, fruit plants,
-            ornamental trees and an entire shop of pots and planters.
+            {b.hours} · <a href={call}>{phone}</a>
           </p>
-          <p>
-            Whether you need one plant for a balcony or a few thousand for a farmhouse,
-            we will help you choose what suits your soil, sunlight and budget, and show
-            you how to keep it healthy.
-          </p>
-          <ul className="checks">
-            <li>
-              <Icon name="check" /> Home, farmhouse &amp; society landscaping
-            </li>
-            <li>
-              <Icon name="check" /> Wholesale and retail orders
-            </li>
-            <li>
-              <Icon name="check" /> Plant care guidance with every purchase
-            </li>
-          </ul>
+          <a className="textlink" href="/contact">
+            Location and directions <Icon name="arrow" />
+          </a>
         </div>
       </div>
-    </section>
-  )
-}
-
-function Plants() {
-  return (
-    <section className="section plants" id="plants">
-      <div className="container">
-        <div className="section__head reveal">
-          <p className="eyebrow">What we grow</p>
-          <h2>Something for every corner of your garden.</h2>
-          <p>
-            Visit the nursery to walk through the full collection, or message us on
-            WhatsApp and we will send current photos and prices.
-          </p>
-        </div>
-        <div className="cards">
-          {categories.map((c, i) => (
-            <article className="card reveal" key={c.title} style={{ '--d': `${(i % 4) * 80}ms` }}>
-              <div className="card__img">
-                <img src={c.img} alt={c.title} loading="lazy" />
-              </div>
-              <div className="card__body">
-                <h3>{c.title}</h3>
-                <p>{c.text}</p>
-                <a href={waLink(`Hi Majra Nursery, I'd like to know about ${c.title}.`)} target="_blank" rel="noreferrer">
-                  Ask on WhatsApp <Icon name="arrow" />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Why() {
-  return (
-    <section className="why">
-      <img className="why__bg" src={photos.path} alt="" loading="lazy" />
-      <div className="why__shade" />
-      <div className="container why__inner">
-        <div className="section__head section__head--light reveal">
-          <p className="eyebrow eyebrow--light">Why Majra Nursery</p>
-          <h2>Healthy plants, straight from the grower.</h2>
-        </div>
-        <div className="features">
-          {features.map((f, i) => (
-            <div className="feature reveal" key={f.title} style={{ '--d': `${i * 90}ms` }}>
-              <span className="feature__icon">
-                <Icon name={f.icon} />
-              </span>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Gallery() {
-  const [active, setActive] = useState(null)
-
-  useEffect(() => {
-    if (active === null) return
-    const onKey = (e) => {
-      if (e.key === 'Escape') setActive(null)
-      if (e.key === 'ArrowRight') setActive((a) => (a + 1) % gallery.length)
-      if (e.key === 'ArrowLeft') setActive((a) => (a - 1 + gallery.length) % gallery.length)
-    }
-    document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', onKey)
-    return () => {
-      document.body.style.overflow = ''
-      window.removeEventListener('keydown', onKey)
-    }
-  }, [active])
-
-  return (
-    <section className="section gallery" id="gallery">
-      <div className="container">
-        <div className="section__head reveal">
-          <p className="eyebrow">Gallery</p>
-          <h2>A walk through the nursery.</h2>
-        </div>
-        <div className="masonry">
-          {gallery.map((g, i) => (
-            <button
-              type="button"
-              className="masonry__item reveal"
-              key={g.src}
-              onClick={() => setActive(i)}
-              aria-label={`Open photo: ${g.alt}`}
-            >
-              <img src={g.src} alt={g.alt} loading="lazy" />
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {active !== null && (
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label={gallery[active].alt} onClick={() => setActive(null)}>
-          <button type="button" className="lightbox__close" aria-label="Close" onClick={() => setActive(null)}>
-            <Icon name="close" />
-          </button>
-          <button
-            type="button"
-            className="lightbox__nav lightbox__nav--prev"
-            aria-label="Previous photo"
-            onClick={(e) => {
-              e.stopPropagation()
-              setActive((a) => (a - 1 + gallery.length) % gallery.length)
-            }}
-          >
-            <Icon name="arrow" />
-          </button>
-          <figure onClick={(e) => e.stopPropagation()}>
-            <img src={gallery[active].src} alt={gallery[active].alt} />
-            <figcaption>
-              {gallery[active].alt}
-              <span>
-                {active + 1} / {gallery.length}
-              </span>
-            </figcaption>
-          </figure>
-          <button
-            type="button"
-            className="lightbox__nav"
-            aria-label="Next photo"
-            onClick={(e) => {
-              e.stopPropagation()
-              setActive((a) => (a + 1) % gallery.length)
-            }}
-          >
-            <Icon name="arrow" />
-          </button>
-        </div>
-      )}
-    </section>
-  )
-}
-
-function Visit() {
-  return (
-    <section className="section visit" id="visit">
-      <div className="container visit__grid">
-        <div className="visit__info reveal">
-          <p className="eyebrow">Visit the nursery</p>
-          <h2>Come walk the rows.</h2>
-          <p>
-            The best way to choose a plant is to see it in person. Drop by any day and
-            our team will show you around.
-          </p>
-
-          <div className="info">
-            <div className="info__item">
-              <Icon name="pin" />
-              <div>
-                <h3>Address</h3>
-                {business.address.map((l) => (
-                  <p key={l}>{l}</p>
-                ))}
-                <a href={mapsUrl} target="_blank" rel="noreferrer">
-                  Open in Google Maps <Icon name="arrow" />
-                </a>
-              </div>
-            </div>
-            <div className="info__item">
-              <Icon name="phone" />
-              <div>
-                <h3>Phone</h3>
-                {business.phones.map((ph) => (
-                  <p key={ph}>
-                    <a href={`tel:+91${ph}`}>+91 {formatPhone(ph)}</a>
-                  </p>
-                ))}
-              </div>
-            </div>
-            <div className="info__item">
-              <Icon name="clock" />
-              <div>
-                <h3>Open hours</h3>
-                {business.hours.map(([d, t]) => (
-                  <p key={d}>
-                    <span className="muted">{d}</span> · {t}
-                  </p>
-                ))}
-              </div>
-            </div>
-            <div className="info__item">
-              <Icon name="instagram" />
-              <div>
-                <h3>Instagram</h3>
-                <a href={business.instagram} target="_blank" rel="noreferrer">
-                  @majra_nursery445 <Icon name="arrow" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="visit__map reveal">
-          <iframe
-            title="Map to Majra Nursery"
-            src={`https://www.google.com/maps?q=${encodeURIComponent(business.mapQuery)}&output=embed`}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Contact() {
-  const [form, setForm] = useState({ name: '', phone: '', interest: 'Palms', message: '' })
-  const update = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
-
-  const submit = (e) => {
-    e.preventDefault()
-    const text = [
-      `Hi Majra Nursery, I'm ${form.name}.`,
-      `Phone: ${form.phone}`,
-      `Interested in: ${form.interest}`,
-      form.message && `Message: ${form.message}`,
-    ]
-      .filter(Boolean)
-      .join('\n')
-    window.open(waLink(text), '_blank', 'noopener')
-  }
-
-  return (
-    <section className="section contact" id="contact">
-      <div className="container contact__card reveal">
-        <div className="contact__intro">
-          <p className="eyebrow eyebrow--light">Enquiry</p>
-          <h2>Planning a garden? Tell us about it.</h2>
-          <p>
-            Send your requirement and we will reply on WhatsApp with suggestions,
-            photos and prices.
-          </p>
-          <img src={photos.sign} alt="Majra Nursery signboard" loading="lazy" />
-        </div>
-        <form className="form" onSubmit={submit}>
+      <div className="formbox">
+        <h2>Send an enquiry</h2>
+        <form id="enquiry" hidden>
           <label>
             Your name
-            <input required value={form.name} onChange={update('name')} placeholder="Full name" />
+            <input name="customer" autoComplete="name" required maxLength="80" pattern=".*\S.*" />
           </label>
           <label>
             Phone number
             <input
-              required
               type="tel"
-              pattern="[0-9 +]{10,14}"
-              value={form.phone}
-              onChange={update('phone')}
-              placeholder="10-digit mobile"
+              name="phone"
+              autoComplete="tel"
+              required
+              pattern="(\+91[ ]?)?[0-9]{5}[ ]?[0-9]{5}"
+              title="10 digits, optionally starting with +91"
             />
           </label>
           <label>
             Interested in
-            <select value={form.interest} onChange={update('interest')}>
+            <select name="interest">
               {categories.map((c) => (
-                <option key={c.title}>{c.title}</option>
+                <option key={c.id}>{c.title}</option>
               ))}
               <option>Landscaping project</option>
               <option>Bulk / wholesale order</option>
             </select>
           </label>
           <label>
-            Message <span className="muted">(optional)</span>
-            <textarea rows="3" value={form.message} onChange={update('message')} placeholder="Quantity, size, location…" />
+            Message (optional)
+            <textarea
+              name="message"
+              rows="2"
+              maxLength="700"
+              placeholder="Quantity, size or delivery area"
+            />
           </label>
-          <button type="submit" className="btn btn--leaf btn--block">
-            <Icon name="whatsapp" /> Send on WhatsApp
+          <button className="btn">
+            <Icon name="whatsapp" />
+            Continue to WhatsApp
           </button>
+          <small>Review your message in WhatsApp before sending.</small>
         </form>
+        <noscript>
+          <Chat />
+        </noscript>
       </div>
     </section>
   )
 }
-
-function Footer() {
+function Home() {
   return (
-    <footer className="footer">
-      <div className="container footer__grid">
-        <div>
-          <a href="#top" className="brand brand--light">
-            <span className="brand__mark">
-              <Icon name="sprout" />
-            </span>
-            <span className="brand__text">
-              Majra <em>Nursery</em>
-            </span>
-          </a>
-          <p className="footer__tag">{business.tagline}</p>
-          <p className="footer__hindi" lang="hi">
-            {business.hindiName}
-          </p>
+    <>
+      <Hero />
+      <div id="stats" />
+      <section id="plants" className="wrap block">
+        <div className="row">
+          <h2>Our plants</h2>
+          <Chat />
         </div>
-        <div>
-          <h3>Explore</h3>
-          {NAV.map(([id, label]) => (
-            <a key={id} href={`#${id}`}>
-              {label}
-            </a>
-          ))}
-        </div>
-        <div>
-          <h3>Call us</h3>
-          {business.phones.map((ph) => (
-            <a key={ph} href={`tel:+91${ph}`}>
-              +91 {formatPhone(ph)}
-            </a>
-          ))}
-        </div>
-        <div>
-          <h3>Find us</h3>
-          {business.address.map((l) => (
-            <p key={l}>{l}</p>
-          ))}
-          <a className="footer__social" href={business.instagram} target="_blank" rel="noreferrer">
-            <Icon name="instagram" /> @majra_nursery445
-          </a>
-        </div>
-      </div>
-      <div className="container footer__bottom">
-        © {YEAR} Majra Nursery. All rights reserved.
-      </div>
-    </footer>
+        <PlantGrid />
+        <a className="textlink all" href="/plants">
+          All plants, pots &amp; care notes <Icon name="arrow" />
+        </a>
+      </section>
+      <About />
+      <Gallery />
+      <FAQ />
+      <Enquiry />
+    </>
   )
 }
-
-function FloatingActions() {
-  const [show, setShow] = useState(false)
-  useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > 600)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
+function PageTop({ path, heading, children }) {
   return (
-    <div className="fab">
-      <button
-        type="button"
-        className={`fab__btn fab__btn--top ${show ? 'is-shown' : ''}`}
-        aria-label="Back to top"
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      >
-        <Icon name="up" />
-      </button>
-      <a
-        className="fab__btn fab__btn--map"
-        href={mapsUrl}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Open Majra Nursery location in Google Maps"
-      >
-        <Icon name="pin" />
-      </a>
-      <a
-        className="fab__btn fab__btn--ig"
-        href={business.instagram}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Follow Majra Nursery on Instagram"
-      >
-        <Icon name="instagram" />
-      </a>
-      <a className="fab__btn fab__btn--call" href={`tel:+91${business.phones[0]}`} aria-label="Call Majra Nursery">
-        <Icon name="phone" />
-      </a>
-      <a
-        className="fab__btn fab__btn--wa"
-        href={waLink('Hi Majra Nursery, I have an enquiry.')}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Chat on WhatsApp"
-      >
-        <Icon name="whatsapp" />
-      </a>
+    <div className="sage">
+      <div className="wrap block">
+        <nav className="crumb" aria-label="Breadcrumb">
+          <a href="/">Home</a> / {pages[path].label}
+        </nav>
+        <h1>{heading}</h1>
+        {children}
+      </div>
     </div>
   )
 }
-
-export default function App() {
-  useReveal()
+function Plants() {
   return (
     <>
-      <Header />
-      <main>
-        <Hero />
-        <Stats />
-        <About />
-        <Plants />
-        <Why />
-        <Gallery />
-        <Visit />
-        <Contact />
+      <PageTop path="/plants" heading="Plants & planters">
+        <p>
+          Explore the range at Majra Nursery in Uncha Majra. Images include AI illustrations. Ask us for
+          today’s selection and prices.
+        </p>
+      </PageTop>
+      <section className="wrap block catalogue" aria-label="Categories">
+        <PlantGrid detail />
+      </section>
+      <section id="care" className="sage">
+        <div className="wrap block pair">
+          <div>
+            <h2>Plant care notes</h2>
+            <p>Start with the light in your garden and the moisture in your pots.</p>
+            <a className="btn" href="/contact">
+              Ask the nursery <Icon name="arrow" />
+            </a>
+          </div>
+          <div>
+            <h3>Give roses a sunny spot</h3>
+            <p>
+              Choose fertile soil that holds some moisture but drains well. After monsoon rain, check
+              that water isn’t pooling around the roots.
+            </p>
+            <h3>Protect tropical hibiscus from frost</h3>
+            <p>
+              Sun or partial shade suits Chinese hibiscus. Keep the roots moist in well-drained soil and
+              shelter the plant from cold winds and frost.
+            </p>
+            <h3>Water the soil in containers</h3>
+            <p>
+              During hot spells, check pots daily. When the mix below the surface feels dry, water slowly
+              and let excess water escape through the base. Empty the saucer.
+            </p>
+            <small>
+              Further reading · <a href="https://www.rhs.org.uk/plants/roses">RHS roses</a> ·{' '}
+              <a href="https://www.rhs.org.uk/container-gardening/how-to-water-containers">
+                RHS watering
+              </a>{' '}
+              ·{' '}
+              <a href="https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/">NC State hibiscus</a>
+            </small>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
+function Visit() {
+  return (
+    <>
+      <PageTop path="/contact" heading="Visit Majra Nursery">
+        <p>{address}</p>
+      </PageTop>
+      <section className="wrap pair block visit">
+        <div>
+          <h2>Opening hours</h2>
+          <p>{b.hours}. Please call before travelling on holidays.</p>
+          <a className="textlink" href={call}>
+            <Icon name="phone" />
+            Call {phone}
+          </a>
+          <br />
+          <Chat />
+          <h2>Directions</h2>
+          <p>
+            Look for Majra Nursery on the road between Bilaspur and Pataudi. Use the nursery pin for the
+            last turn.
+          </p>
+          <div className="actions">
+            <Directions />
+            <a href={b.mapsUrl}>Open Google Maps</a>
+          </div>
+        </div>
+        <div id="map">
+          <div className="pin-info">
+            <Icon name="pin" />
+            <h3>Majra Nursery</h3>
+            <p>Google Maps Plus Code</p>
+            <strong>8R68+74 Uncha Majra, Haryana</strong>
+            <button className="btn" id="load" hidden>
+              <Icon name="pin" />
+              Load Google Map
+            </button>
+            <noscript>
+              <a href={b.mapsUrl}>View the nursery on Google Maps</a>
+            </noscript>
+          </div>
+        </div>
+      </section>
+      <Enquiry />
+    </>
+  )
+}
+function Footer() {
+  return (
+    <>
+      <footer>
+        <div className="wrap">
+          <div>
+            <Brand />
+            <p lang="hi">
+              {b.hindiName}
+              <br />
+              {b.hindiTagline}
+            </p>
+          </div>
+          <div>
+            <strong>Quick links</strong>
+            {links.map(([url, text]) => (
+              <a key={url} href={url}>
+                {text}
+              </a>
+            ))}
+            <a href="#top">
+              Back to top <Icon name="up" />
+            </a>
+          </div>
+          <div>
+            <strong>Contact</strong>
+            <a href={call}>
+              <Icon name="phone" /> {phone}
+            </a>
+            <Chat>WhatsApp</Chat>
+            <a href={b.instagram}>
+              <Icon name="instagram" /> Instagram
+            </a>
+            <a href="/contact#contact">Send an enquiry</a>
+          </div>
+          <div>
+            <strong>Visit us</strong>
+            <p>{address}</p>
+            <p>{b.hours}</p>
+            <a href={directions}>
+              Get directions <Icon name="diagonal" />
+            </a>
+          </div>
+        </div>
+      </footer>
+      <nav className="mobile" aria-label="Quick contact">
+        <a href={call}>
+          <Icon name="phone" />
+          Call
+        </a>
+        <a href={whatsapp()}>
+          <Icon name="whatsapp" />
+          WhatsApp
+        </a>
+        <a href={directions}>
+          <Icon name="pin" />
+          Directions
+        </a>
+      </nav>
+    </>
+  )
+}
+export default function App({ path = '/' }) {
+  return (
+    <div id="top">
+      <Header path={path} />
+      <main id="main">
+        {path === '/' ? (
+          <Home />
+        ) : path === '/plants' ? (
+          <Plants />
+        ) : path === '/contact' ? (
+          <Visit />
+        ) : (
+          <section className="wrap block">
+            <h1>Page not found</h1>
+            <a href="/">Return to Majra Nursery</a>
+          </section>
+        )}
       </main>
       <Footer />
-      <FloatingActions />
-    </>
+    </div>
   )
 }
